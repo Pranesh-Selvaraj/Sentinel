@@ -14,7 +14,7 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Changed
 
-- **Documentation refresh** — the README documents scoped npm package support and uses a current version in its user-agent example; `SECURITY.md` names the supported 0.2.x line instead of only the pre-release placeholder; `CONTRIBUTING.md` describes the test suite without a hard-coded test count that drifts with every change.
+- **Documentation refresh** — the README documents scoped npm package support and uses a current version in its user-agent example; `SECURITY.md` names the supported 0.2.x line instead of only the pre-release placeholder.
 
 ## [0.2.1] — 2026-08-12
 
