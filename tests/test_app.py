@@ -97,6 +97,19 @@ class AppTests(unittest.TestCase):
         self.assertEqual(changes[0].change.kind, "availability")
         self.assertEqual(changes[0].change.current, "offline")
 
+    def test_misconfigured_source_does_not_break_others(self):
+        # Regression: a ConfigError has no network-specific friendly(), and
+        # calling it crashed the entire check run instead of failing one source.
+        self.transport.route("https://example.com", make_response(200, b"hi"))
+        self.app.add("http", {"url": "https://example.com"})
+        self.app.add("npm", {"name": "a b"})
+
+        results = self.app.check()
+        by_name = {r.source.name: r for r in results}
+        self.assertTrue(by_name["example.com"].ok)
+        self.assertFalse(by_name["a b"].ok)
+        self.assertIn("invalid npm package name", by_name["a b"].error)
+
     def test_recovery_recorded(self):
         self.add_vscode()
         self.transport.route("https://example.com", make_response(200, b"hi"))

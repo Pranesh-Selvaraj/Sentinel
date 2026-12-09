@@ -4,6 +4,13 @@ All notable changes to Sentinel are documented here. The format is based on
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project
 adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Fixed
+
+- **Scoped npm package names** — `sentinel add npm @types/node` was accepted, but every check then failed because the monitor's name validation only allowed unscoped names. Scoped packages (`@scope/name`) are now validated and fetched from the official registry like any other package, so the scoped dependencies common in modern JavaScript projects (`@types/*`, `@aws-sdk/*`, `@trpc/*`, …) can be monitored. (Refs #15)
+- **One misconfigured source no longer aborts the whole check run** — when a monitor raised a non-network `SentinelError` (for example a `ConfigError` for an invalid npm package name), the check path called `FetchError.friendly()` on it, which only network errors implement. The resulting `AttributeError` crashed the run and hid the results of every other source, contradicting the guarantee that one failing source never breaks a check. Every `SentinelError` now supplies a `friendly()` message, so the source is reported and recorded as failed while the rest of the run continues. (Refs #16)
+
 ## [0.2.1] — 2026-08-12
 
 ### Fixed
