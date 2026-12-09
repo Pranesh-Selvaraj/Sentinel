@@ -355,7 +355,7 @@ retries = 3             # retries on network errors / 5xx / 429
 retention_days = 90     # prune the per-attempt `checks` log older than this (0 = keep forever)
 
 [http]
-user_agent = "sentinel/0.1.0"
+user_agent = "sentinel/0.2.2"
 
 # [github]
 # token = "ghp_..."     # prefer the GITHUB_TOKEN environment variable

@@ -9,7 +9,8 @@ supported and how to report a vulnerability.
 | Version | Supported          |
 | ------- | ------------------ |
 | main    | ✅ actively developed |
-| < 0.1.0 | ❌ not released     |
+| 0.2.x   | ✅ supported        |
+| < 0.2.0 | ❌ unsupported      |
 
 Only the latest release (and `main`) receive security fixes. Once a release
 exists, older releases are not patched.
