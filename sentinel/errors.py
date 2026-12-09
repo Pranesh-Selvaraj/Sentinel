@@ -10,6 +10,13 @@ from __future__ import annotations
 class SentinelError(Exception):
     """Base class for all expected Sentinel errors."""
 
+    def friendly(self) -> str:
+        """Human-readable message for display.
+
+        Overridden by network errors that can add retry/rate-limit detail.
+        """
+        return str(self) or self.__class__.__name__
+
 
 class ConfigError(SentinelError):
     """Invalid configuration (config.toml, source config, …)."""

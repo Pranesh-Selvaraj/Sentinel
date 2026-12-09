@@ -38,9 +38,17 @@ class NpmFetchTests(unittest.TestCase):
         self.assertEqual(obs.state["modified"], "2025-06-20T00:00:00.000Z")
         self.assertIn("5.1.0", obs.raw)
 
+    def test_fetch_scoped_package(self):
+        scoped_api = "https://registry.npmjs.org/@types/node"
+        self.transport.route(scoped_api, make_json_response(200, npm_payload("24.10.1", "@types/node")))
+        obs = NpmMonitor().fetch(source({"name": "@types/node", "monitor": "release"}), self.transport)
+        self.assertEqual(obs.value, "24.10.1")
+        self.assertEqual(obs.state["name"], "@types/node")
+
     def test_fetch_invalid_package_name(self):
-        with self.assertRaises(ConfigError):
-            NpmMonitor().fetch(source({"name": "a b", "monitor": "release"}), self.transport)
+        for name in ("a b", "@types", "@scope/", "/express"):
+            with self.subTest(name=name), self.assertRaises(ConfigError):
+                NpmMonitor().fetch(source({"name": name, "monitor": "release"}), self.transport)
 
     def test_fetch_non_json_body(self):
         self.transport.route(API, make_response(200, "rate limited"))
@@ -80,9 +88,9 @@ class NpmNamingTests(unittest.TestCase):
         self.assertEqual(NpmMonitor.default_name({"name": "express"}), "express")
 
     def test_prompt(self):
-        with mock.patch("sentinel.monitors.npm.input_text", side_effect=["not valid!", "express"]):
+        with mock.patch("sentinel.monitors.npm.input_text", side_effect=["not valid!", "@types/node"]):
             config = NpmMonitor.prompt()
-        self.assertEqual(config, {"name": "express", "monitor": "release"})
+        self.assertEqual(config, {"name": "@types/node", "monitor": "release"})
 
 
 if __name__ == "__main__":

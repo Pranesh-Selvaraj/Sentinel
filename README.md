@@ -315,6 +315,8 @@ update failed.
 from the response, the value is tracked as absent — and its appearance or
 disappearance is reported.
 
+npm scoped packages are supported as-is: `sentinel add npm @types/node`.
+
 ### Authentication
 
 - **GitHub**: set `GITHUB_TOKEN` (or `[github] token` in `config.toml`).

@@ -19,7 +19,8 @@ from sentinel.term import input_text
 from sentinel.util import json_dumps_compact, truncate
 
 API = "https://registry.npmjs.org/{name}"
-NAME_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._~-]*$")
+# Unscoped (``express``) and scoped (``@types/node``) names are both valid.
+NAME_RE = re.compile(r"^(?:@[A-Za-z0-9][A-Za-z0-9._~-]*/)?[A-Za-z0-9][A-Za-z0-9._~-]*$")
 
 
 class NpmMonitor(Monitor):
@@ -36,7 +37,7 @@ class NpmMonitor(Monitor):
             name = input_text("Package name (e.g. express)")
             if NAME_RE.match(name or ""):
                 return {"name": name.strip(), "monitor": "release"}
-            print("Expected a valid npm package name (letters, digits, . _ ~ -)")
+            print("Expected a valid npm package name (letters, digits, . _ ~ -, optional @scope/)")
 
     def fetch(self, source: Source, transport: Transport) -> Observation:
         name = source.config.get("name", "").strip()
